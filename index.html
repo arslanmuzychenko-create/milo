@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Письмо для Вики 💌</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+body, html { width: 100%; height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #000; }
+
+/* 1. МИЛОЕ ПИСЬМО */
+#cute-screen { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(135deg, #ffe6ee 0%, #ffd1dc 100%); padding: 20px; text-align: center; }
+.card { background: rgba(255, 255, 255, 0.94); padding: 32px 24px; border-radius: 24px; box-shadow: 0 12px 35px rgba(255, 105, 135, 0.25); max-width: 340px; width: 100%; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.envelope { font-size: 54px; margin-bottom: 12px; }
+.cute-title { font-size: 24px; font-weight: 700; color: #d6336c; margin-bottom: 8px; }
+.cute-sub { font-size: 15px; color: #7a495a; margin-bottom: 24px; line-height: 1.4; }
+.open-btn { background: linear-gradient(45deg, #ff4d79, #ff758f); color: #fff; border: none; padding: 14px 28px; font-size: 16px; font-weight: 600; border-radius: 50px; cursor: pointer; box-shadow: 0 6px 20px rgba(255, 77, 121, 0.4); }
+.open-btn:active { transform: scale(0.96); }
+
+/* 2. ВАС ЗАМЕТИЛИ */
+#eye-screen { display: none; position: fixed; inset: 0; background: #000; color: #fff; font-family: 'Courier New', monospace; overflow: hidden; }
+.eye-box { position: absolute; display: flex; flex-direction: column; align-items: center; background: #000; padding: 8px 14px; animation: shake 0.12s infinite; }
+.eye-text { font-size: 22px; font-weight: bold; letter-spacing: 2px; margin-top: 4px; white-space: nowrap; }
+@keyframes shake { 0% { transform: translate(2px, 1px); } 50% { transform: translate(-2px, -2px); } 100% { transform: translate(1px, -1px); } }
+
+/* 3. LOADING */
+#loading-screen { display: none; position: fixed; inset: 0; background: #000; color: #fff; justify-content: center; align-items: center; gap: 12px; font-family: Arial, sans-serif; font-size: 18px; }
+.spinner { width: 26px; height: 26px; border: 3px solid rgba(255,255,255,0.25); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 4. КОД, МАСКА И 404 */
+#hack-screen { display: none; position: fixed; inset: 0; background: #000; color: #00ff41; font-family: 'Courier New', monospace; font-size: 12px; padding: 12px; overflow: hidden; line-height: 1.35; }
+#mask-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); justify-content: center; align-items: center; flex-direction: column; z-index: 20; }
+.pixel-mask { font-family: monospace; font-size: 12px; line-height: 12px; color: #fff; white-space: pre; text-align: center; animation: glitch 0.18s infinite; }
+@keyframes glitch { 0% { transform: translate(0); } 33% { transform: translate(-5px, 2px); } 66% { transform: translate(5px, -2px); } 100% { transform: translate(0); } }
+
+#notfound-screen { display: none; position: fixed; inset: 0; background: #000; color: #fff; justify-content: center; align-items: center; flex-direction: column; font-family: 'Courier New', monospace; z-index: 25; }
+.big-404 { font-size: 84px; font-weight: bold; letter-spacing: 6px; animation: glitch 0.2s infinite; }
+
+/* 5. СИНИЙ ЭКРАН ШИФРОВАЛЬЩИКА */
+#ransom-screen { display: none; position: fixed; inset: 0; background: #0000aa; color: #ffffff; font-family: 'Courier New', monospace; padding: 16px; flex-direction: column; justify-content: center; align-items: center; z-index: 30; }
+.ransom-header { background: #ffffff; color: #0000aa; font-weight: bold; padding: 4px 12px; font-size: 16px; margin-bottom: 14px; text-align: center; }
+.ransom-text { font-size: 13px; line-height: 1.45; max-width: 440px; text-align: justify; margin-bottom: 16px; }
+.ransom-prompt { font-size: 14px; font-weight: bold; margin-bottom: 8px; color: #ffff55; }
+.input-row { display: flex; gap: 8px; width: 100%; max-width: 360px; }
+#unlock-input { flex: 1; background: #000055; border: 2px solid #ffffff; color: #ffffff; font-family: 'Courier New', monospace; font-size: 16px; padding: 8px 10px; outline: none; }
+#unlock-btn { background: #cccccc; color: #000000; border: 2px solid #ffffff; font-family: 'Courier New', monospace; font-weight: bold; padding: 8px 14px; cursor: pointer; }
+.ransom-footer { position: absolute; bottom: 10px; left: 14px; right: 14px; display: flex; justify-content: space-between; font-size: 11px; color: #aaaaaa; }
+
+/* КРАСНОЕ ОКНО ОШИБКИ */
+#alert-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #aa0000; color: #ffffff; border: 3px solid #ffffff; padding: 18px 20px; width: 85%; max-width: 330px; text-align: center; font-family: 'Courier New', monospace; font-weight: bold; font-size: 14px; z-index: 50; box-shadow: 0 0 0 9999px rgba(0,0,0,0.55); }
+#alert-close { margin-top: 14px; background: #ffffff; color: #aa0000; border: none; padding: 6px 18px; font-family: 'Courier New', monospace; font-weight: bold; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<audio id="prank-audio" src="sound.mp3" preload="auto"></audio>
+
+<div id="cute-screen">
+  <div class="card">
+    <div class="envelope">💌</div>
+    <div class="cute-title">Вика, это для тебя</div>
+    <div class="cute-sub">Я подготовил для тебя кое-что особенное и очень милое ✨</div>
+    <button class="open-btn" onclick="startPrank()">Открыть письмо</button>
+  </div>
+</div>
+
+<div id="eye-screen"></div>
+
+<div id="loading-screen">
+  <div class="spinner"></div>
+  <span>Loading...</span>
+</div>
+
+<div id="hack-screen"></div>
+
+<div id="mask-overlay">
+  <div class="pixel-mask">
+      ████████      
+    ██ ██    
+  ██ ██ ██ ██  
+  ██ ██ ██ ██  
+  ██ ████ ██  
+    ██ ████ ██    
+      ████████      
+  </div>
+</div>
+
+<div id="notfound-screen">
+  <div class="big-404">404</div>
+  <div style="font-size:20px; margin-top:8px;">page not found</div>
+</div>
+
+<div id="ransom-screen" onclick="cheatAttempt(event)">
+  <div class="ransom-header">Ваши файлы зашифрованы!</div>
+  <div class="ransom-text">
+    УПС! Вы подверглись масштабной хакерской атаке, и все имеющиеся на устройстве фото, переписки и файлы зашифрованы! Любые действия, связанные с попыткой обмануть систему или закрыть окно, приведут к безвозвратному удалению всех данных. У вас есть 48 часов, чтобы ввести ключ разблокировки.
+  </div>
+  <div class="ransom-prompt">Введите код разблокировки:</div>
+  <div class="input-row" onclick="event.stopPropagation()">
+    <input type="text" id="unlock-input" placeholder="Введи ключ..." autocomplete="off">
+    <button id="unlock-btn" onclick="checkCode()">Ввод</button>
+  </div>
+  <div class="ransom-footer">
+    <span>Current Device: PHONE-VIKA</span>
+    <span>ID: 10-A212858E14175</span>
+  </div>
+</div>
+
+<div id="alert-modal">
+  <div id="alert-msg"></div>
+  <button id="alert-close" onclick="closeAlert()">OK</button>
+</div>
+
+<script>
+const eyeSVG = '<svg width="70" height="38" viewBox="0 0 100 55" fill="none" stroke="white" stroke-width="5"><path d="M5 27.5C20 5 80 5 95 27.5C80 50 20 50 5 27.5Z"/><circle cx="50" cy="27.5" r="13" fill="white"/><circle cx="50" cy="27.5" r="5" fill="black"/></svg>';
+
+// Резервный синтезатор звука (если файл sound.mp3 не загружен)
+function playFallbackSynth() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(110, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 0.5);
+    gain.gain.setValueAtTime(0.25, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 6);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 6);
+  } catch (e) {}
+}
+
+function startPrank() {
+  if (navigator.vibrate) navigator.vibrate([200, 100, 300]);
+  const audio = document.getElementById('prank-audio');
+  audio.play().catch(() => playFallbackSynth());
+  audio.onerror = () => playFallbackSynth();
+
+  document.getElementById('cute-screen').style.display = 'none';
+  const eyeScreen = document.getElementById('eye-screen');
+  eyeScreen.style.display = 'block';
+
+  // 1. ВАС ЗАМЕТИЛИ
+  const positions = [
+    { top: '38%', left: '15%' },
+    { top: '16%', left: '25%' },
+    { top: '54%', left: '20%' },
+    { top: '70%', left: '10%' },
+    { top: '28%', left: '5%' }
+  ];
+
+  positions.forEach((pos, idx) => {
+    setTimeout(() => {
+      const box = document.createElement('div');
+      box.className = 'eye-box';
+      box.style.top = pos.top;
+      box.style.left = pos.left;
+      box.innerHTML = eyeSVG + '<div class="eye-text">ВАС ЗАМЕТИЛИ</div>';
+      eyeScreen.appendChild(box);
+      if (navigator.vibrate) navigator.vibrate(90);
+    }, idx * 240);
+  });
+
+  // 2. Loading...
+  setTimeout(() => {
+    eyeScreen.style.display = 'none';
+    document.getElementById('loading-screen').style.display = 'flex';
+  }, 1400);
+
+  // 3. Зелёный код
+  setTimeout(() => {
+    document.getElementById('loading-screen').style.display = 'none';
+    const hackScreen = document.getElementById('hack-screen');
+    hackScreen.style.display = 'block';
+    const lines = [
+      "public static String AppPath = System.getProperty('user.dir');",
+      "public static String AppDriver = 'smallsql.database.SSDriver';",
+      "Connecting to remote host 192.168.0.104...",
+      "Extracting photos, messages, contacts... [OK]",
+      "Encrypting local storage AES-256... 44%",
+      "Encrypting local storage AES-256... 89%",
